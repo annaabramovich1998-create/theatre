@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Театр "Сцена"</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body{
+background:#0f0f14;
+color:white;
+line-height:1.6;
+}
+
+/* NAVIGATION */
+
+header{
+background:#14141b;
+padding:15px 40px;
+position:sticky;
+top:0;
+}
+
+nav ul{
+display:flex;
+justify-content:space-evenly;
+align-items:center;
+list-style:none;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4b6e;
+}
+
+/* BANNER */
+
+.banner{
+height:420px;
+background:
+linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.8)),
+url("https://images.unsplash.com/photo-1503095396549-807759245b35");
+background-size:cover;
+background-position:center;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.banner h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+.banner p{
+font-size:18px;
+opacity:0.9;
+}
+
+/* SECTIONS */
+
+section{
+padding:70px 10%;
+}
+
+.section-title{
+font-size:32px;
+margin-bottom:30px;
+text-align:center;
+}
+
+/* CONTENT */
+
+.about{
+max-width:800px;
+margin:auto;
+text-align:center;
+font-size:18px;
+opacity:0.9;
+}
+
+/* GALLERY */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:#1a1a24;
+border-radius:10px;
+overflow:hidden;
+transition:0.3s;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-content{
+padding:18px;
+}
+
+.card-content h3{
+margin-bottom:8px;
+}
+
+.card-content p{
+font-size:14px;
+opacity:0.8;
+}
+
+/* FORM */
+
+.form-section{
+display:flex;
+justify-content:center;
+}
+
+form{
+background:#1a1a24;
+padding:30px;
+border-radius:10px;
+width:400px;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input, textarea{
+padding:12px;
+border:none;
+border-radius:6px;
+font-size:15px;
+}
+
+button{
+padding:12px;
+border:none;
+border-radius:6px;
+background:#ff4b6e;
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff2f55;
+}
+
+/* FOOTER */
+
+footer{
+background:#14141b;
+text-align:center;
+padding:25px;
+margin-top:40px;
+opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<ul>
+<li><a href="#">Главная</a></li>
+<li><a href="afisha.html">Афиша</a></li>
+<li><a href="spectacles.html">Спектакли</a></li>
+<li><a href="actors.html">Актёры</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="banner">
+<h1>Театр "Сцена"</h1>
+<p>Место, где оживает искусство</p>
+</div>
+
+<section>
+<h2 class="section-title">О театре</h2>
+<p class="about">
+Наш театр объединяет классические традиции и современные постановки. 
+Мы создаём атмосферу, в которой зритель может почувствовать всю глубину 
+театрального искусства и эмоций актёров.
+</p>
+</section>
+
+<section>
+<h2 class="section-title">Премьера</h2>
+
+<div class="gallery">
+
+<div class="card">
+<img src="hamlet.webp" alt="Спектакль Гамлет">
+<div class="card-content">
+<h3>Гамлет</h3>
+<p>Классическая трагедия Шекспира в современной постановке.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="romeo2.jpeg" alt="Сцена из спектакля Ромео и Джульетта">
+<div class="card-content">
+<h3>Ромео и Джульетта</h3>
+<p>История любви, которая пережила века.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="garden.webp" alt="Спектакль Вишнёвый сад">
+<div class="card-content">
+<h3>Вишнёвый сад</h3>
+<p>Легендарная пьеса Антона Чехова.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 class="section-title">Связаться с нами</h2>
+
+<div class="form-section">
+<form>
+
+<input type="text" placeholder="Ваше имя" required>
+
+<input type="email" placeholder="Email" required>
+
+<textarea rows="4" placeholder="Сообщение"></textarea>
+
+<button type="submit">Отправить</button>
+
+</form>
+</div>
+
+</section>
+
+<footer>
+© 2026 Театр "Сцена". Все права защищены
+</footer>
+
+</body>
+</html>

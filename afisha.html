@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Афиша — Театр Сцена</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f0f14;
+color:white;
+margin:0;
+}
+
+/* меню */
+
+header{
+background:#14141b;
+padding:15px 40px;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+justify-content:space-evenly;
+align-items:center;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4b6e;
+}
+
+/* календарь */
+
+.calendar-controls{
+text-align:center;
+margin:30px;
+font-size:20px;
+}
+
+.calendar-grid{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:10px;
+padding:0 10%;
+}
+
+.day{
+background:#1a1a24;
+padding:15px;
+border-radius:6px;
+text-align:center;
+cursor:pointer;
+font-size:14px;
+}
+
+.day span{
+display:block;
+font-size:12px;
+margin-top:5px;
+color:#ccc;
+}
+
+.day:hover{
+background:#ff4b6e;
+}
+
+/* модальное окно */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#1a1a24;
+padding:30px;
+border-radius:10px;
+text-align:center;
+max-width:600px;
+}
+
+/* сцена */
+
+.stage{
+background:#333;
+padding:10px;
+margin-bottom:20px;
+}
+
+/* зал */
+
+.hall{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+}
+
+.row{
+display:flex;
+gap:6px;
+}
+
+.seat{
+width:28px;
+height:28px;
+border-radius:4px;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:10px;
+color:black;
+font-weight:bold;
+}
+
+/* категории */
+
+.vip{background:#ffd700;}
+.parter{background:#4caf50;}
+.balcony{background:#2196f3;}
+
+.selected{
+outline:3px solid white;
+}
+
+/* легенда */
+
+.legend{
+margin:15px;
+font-size:14px;
+}
+
+.legend span{
+display:inline-block;
+width:18px;
+height:18px;
+margin-right:5px;
+vertical-align:middle;
+}
+
+.legend .vip{background:#ffd700;}
+.legend .parter{background:#4caf50;}
+.legend .balcony{background:#2196f3;}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+background:#ff4b6e;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="afisha.html">Афиша</a></li>
+<li><a href="spectacles.html">Спектакли</a></li>
+<li><a href="actors.html">Актёры</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+
+<div class="calendar-controls">
+<button onclick="prevMonth()">◀</button>
+<span id="monthTitle"></span>
+<button onclick="nextMonth()">▶</button>
+</div>
+
+<div id="calendar" class="calendar-grid"></div>
+
+<div id="ticketModal" class="modal">
+
+<div class="modal-content">
+
+<h2 id="modalTitle">Выбор мест</h2>
+
+<div class="stage">СЦЕНА</div>
+
+<div class="hall" id="hall"></div>
+
+<div class="legend">
+<span class="vip"></span> VIP — 100р |
+<span class="parter"></span> Партер — 70р |
+<span class="balcony"></span> Балкон — 50р
+</div>
+
+<p id="totalPrice">Итого: 0 р</p>
+
+<button onclick="buyTickets()">Купить билеты</button>
+<button onclick="closeModal()">Закрыть</button>
+
+</div>
+
+</div>
+
+<script>
+
+const spectacles=[
+"Гамлет",
+"Ромео и Джульетта",
+"Вишнёвый сад",
+"Отелло",
+"Ревизор",
+"Анна Каренина",
+"Мастер и Маргарита",
+"Идиот",
+"Три сестры",
+"Женитьба"
+];
+
+let currentMonth=new Date().getMonth();
+let currentYear=new Date().getFullYear();
+
+const months=[
+"Январь","Февраль","Март","Апрель","Май","Июнь",
+"Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"
+];
+
+const prices={
+vip:100,
+parter:70,
+balcony:50
+};
+
+let total=0;
+
+function renderCalendar(){
+
+const calendar=document.getElementById("calendar");
+calendar.innerHTML="";
+
+document.getElementById("monthTitle").innerText=
+months[currentMonth]+" "+currentYear;
+
+let days=new Date(currentYear,currentMonth+1,0).getDate();
+
+for(let i=1;i<=days;i++){
+
+let play=spectacles[(i-1)%spectacles.length];
+
+let day=document.createElement("div");
+day.className="day";
+
+day.innerHTML=i+"<span>"+play+"</span>";
+
+day.onclick=()=>openTicket(i,play);
+
+calendar.appendChild(day);
+
+}
+
+}
+
+function prevMonth(){
+currentMonth--;
+if(currentMonth<0){
+currentMonth=11;
+currentYear--;
+}
+renderCalendar();
+}
+
+function nextMonth(){
+currentMonth++;
+if(currentMonth>11){
+currentMonth=0;
+currentYear++;
+}
+renderCalendar();
+}
+
+function openTicket(day,play){
+
+document.getElementById("ticketModal").style.display="flex";
+
+document.getElementById("modalTitle").innerText=
+play+" — "+day+" "+months[currentMonth]+" | 19:00–22:00";
+
+createHall();
+
+}
+
+function closeModal(){
+document.getElementById("ticketModal").style.display="none";
+total=0;
+updateTotal();
+}
+
+function createHall(){
+
+const hall=document.getElementById("hall");
+hall.innerHTML="";
+
+const layout=[
+
+["vip","vip","vip","vip","vip","vip","vip","vip"],
+["vip","vip","vip","vip","vip","vip","vip","vip"],
+
+["parter","parter","parter","parter","parter","parter","parter","parter"],
+["parter","parter","parter","parter","parter","parter","parter","parter"],
+["parter","parter","parter","parter","parter","parter","parter","parter"],
+
+["balcony","balcony","balcony","balcony","balcony","balcony"],
+["balcony","balcony","balcony","balcony","balcony","balcony"]
+
+];
+
+const rowsLetters=["A","B","C","D","E","F","G"];
+
+layout.forEach((rowType,rowIndex)=>{
+
+let row=document.createElement("div");
+row.className="row";
+
+rowType.forEach((type,seatIndex)=>{
+
+let seat=document.createElement("div");
+
+seat.className="seat "+type;
+
+let seatNumber=rowsLetters[rowIndex]+(seatIndex+1);
+
+seat.title="Место "+seatNumber;
+
+seat.innerText=seatIndex+1;
+
+seat.onclick=()=>selectSeat(seat,type);
+
+row.appendChild(seat);
+
+});
+
+hall.appendChild(row);
+
+});
+
+}
+
+function selectSeat(seat,type){
+
+if(seat.classList.contains("selected")){
+seat.classList.remove("selected");
+total-=prices[type];
+}else{
+seat.classList.add("selected");
+total+=prices[type];
+}
+
+updateTotal();
+
+}
+
+function updateTotal(){
+document.getElementById("totalPrice").innerText=
+"Итого: "+total+" р";
+}
+
+function buyTickets(){
+
+if(total==0){
+alert("Выберите места");
+return;
+}
+
+alert("Покупка билетов на сумму "+total+" р");
+
+closeModal();
+
+}
+
+renderCalendar();
+
+</script>
+
+</body>
+</html>

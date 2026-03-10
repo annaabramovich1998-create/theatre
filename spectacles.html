@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Спектакли — Театр "Сцена"</title>
+<style>
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:#0f0f14;
+  color:white;
+}
+
+/* НАВИГАЦИЯ */
+header{
+  background:#14141b;
+  padding:15px 40px;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:space-evenly;
+  align-items:center;
+  margin:0;
+  padding:0;
+}
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:500;
+  transition:0.3s;
+}
+nav a:hover{
+  color:#ff4b6e;
+}
+
+/* ЗАГОЛОВОК */
+.page-title{
+  text-align:center;
+  padding:50px 20px 30px;
+  font-size:36px;
+}
+
+/* СЕТКА СПЕКТАКЛЕЙ */
+.spectacle-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:20px;
+  padding:0 5%;
+}
+
+.card{
+  background:#1a1a24;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 5px 15px rgba(0,0,0,0.4);
+  transition:0.3s;
+  text-align:center;
+}
+.card:hover{
+  transform:translateY(-6px);
+}
+.card img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.card-content{
+  padding:12px;
+}
+.card-content h3{
+  margin-bottom:8px;
+}
+.card-content button{
+  padding:8px 15px;
+  border:none;
+  border-radius:6px;
+  background:#ff4b6e;
+  color:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+.card-content button:hover{
+  background:#ff2f55;
+}
+
+/* МОДАЛКА */
+.modal{
+  display:none;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  justify-content:center;
+  align-items:center;
+}
+.modal-content{
+  background:#1a1a24;
+  padding:30px;
+  border-radius:10px;
+  text-align:left;
+  max-width:700px;
+  width:90%;
+}
+.modal-content h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+.modal-content p{
+  margin-bottom:10px;
+  line-height:1.5;
+}
+.modal-content button{
+  display:block;
+  margin:15px auto 0;
+  padding:10px 20px;
+  border:none;
+  background:#ff4b6e;
+  color:white;
+  cursor:pointer;
+}
+
+/* ПОДВАЛ */
+footer{
+  background:#14141b;
+  text-align:center;
+  padding:25px;
+  margin-top:40px;
+  opacity:0.8;
+}
+
+/* Адаптив */
+@media(max-width:1200px){
+  .spectacle-grid{grid-template-columns:repeat(4,1fr);}
+}
+@media(max-width:992px){
+  .spectacle-grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:768px){
+  .spectacle-grid{grid-template-columns:repeat(2,1fr);}
+}
+@media(max-width:480px){
+  .spectacle-grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="afisha.html">Афиша</a></li>
+<li><a href="spectacles.html">Спектакли</a></li>
+<li><a href="actors.html">Актёры</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+
+<h2 class="page-title">Наши спектакли</h2>
+
+<section class="spectacle-grid">
+
+<!-- 1 -->
+<div class="card">
+<img src="hamlet.webp" alt="Гамлет">
+<div class="card-content">
+<h3>Гамлет</h3>
+<button onclick="openModal('Гамлет','Актёры: Иванов, Петров, Сидоров, Смирнова, Орлов, Кузнецов, Павлова, Николаев, Беляев, Фролова, Захаров, Егорова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев.\nСюжет: Принц Датский сталкивается с предательством и местью. Он пытается понять, кому можно доверять. Гамлет переживает внутренний конфликт между долгом и чувством. Действие разворачивается в королевском дворце. Финал трагичен, но оставляет глубокий философский подтекст.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 2 -->
+<div class="card">
+<img src="romeo2.jpeg" alt="Ромео и Джульетта">
+<div class="card-content">
+<h3>Ромео и Джульетта</h3>
+<button onclick="openModal('Ромео и Джульетта','Актёры: Смирнова, Кузнецов, Орлов, Иванов, Петров, Сидоров, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: История любви двух молодых людей из враждующих семей. Их любовь сталкивается с непримиримыми семейными традициями. Каждый шаг Ромео и Джульетты несёт риск для жизни. Драма переплетается с интригами и конфликтами города. Финал печален, но любовь остаётся вечной.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 3 -->
+<div class="card">
+<img src="garden.webp" alt="Вишнёвый сад">
+<div class="card-content">
+<h3>Вишнёвый сад</h3>
+<button onclick="openModal('Вишнёвый сад','Актёры: Иванова, Петров, Сидорова, Смирнова, Орлов, Кузнецов, Павлова, Николаев, Беляев, Фролова, Захаров, Егорова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев.\nСюжет: Семья теряет свой знаменитый сад из-за финансовых трудностей. Персонажи сталкиваются с ностальгией и сожалениями о прошлом. Действие показывает столкновение старого и нового. Каждая сцена наполнена эмоциональными диалогами. Конец трагичен, но раскрывает характеры героев.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 4 -->
+<div class="card">
+<img src="otello.webp" alt="Отелло">
+<div class="card-content">
+<h3>Отелло</h3>
+<button onclick="openModal('Отелло','Актёры: Орлов, Смирнова, Кузнецов, Иванов, Петров, Сидоров, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: История любви и ревности, ведущей к трагедии. Отелло доверяет и одновременно сомневается в близких. Манипуляции окружающих разрушают отношения. Герои совершают роковые ошибки. Финал трагичен и драматичен.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 5 -->
+<div class="card">
+<img src="revizor.webp" alt="Ревизор">
+<div class="card-content">
+<h3>Ревизор</h3>
+<button onclick="openModal('Ревизор','Актёры: Петров, Иванова, Орлов, Смирнова, Кузнецов, Сидоров, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: Комедия о городском чиновнике, который выявляет коррупцию. Персонажи переживают панические ситуации и интриги. Сюжет наполнен юмором и сатирой. Ошибки героев приводят к комическим последствиям. Финал обнажает человеческие слабости.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 6 -->
+<div class="card">
+<img src="anna.webp" alt="Анна Каренина">
+<div class="card-content">
+<h3>Анна Каренина</h3>
+<button onclick="openModal('Анна Каренина','Актёры: Смирнова, Иванов, Петров, Сидоров, Орлов, Кузнецов, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: Драма о запретной любви и судьбе женщины. Анна борется между долгом и чувством. События разворачиваются в высшем обществе России. Внутренний конфликт и моральные вопросы переплетаются. Финал трагичен и трогателен.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 7 -->
+<div class="card">
+<img src="master.webp" alt="Мастер и Маргарита">
+<div class="card-content">
+<h3>Мастер и Маргарита</h3>
+<button onclick="openModal('Мастер и Маргарита','Актёры: Кузнецов, Смирнова, Орлов, Иванов, Петров, Сидоров, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: История любви и мистики в Москве. Мастер создаёт роман, который вызывает бурю эмоций. Воланд и его свита вмешиваются в судьбы людей. Персонажи сталкиваются с моральными и философскими дилеммами. Финал сочетает магию и трагедию.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 8 -->
+<div class="card">
+<img src="idiot.webp" alt="Идиот">
+<div class="card-content">
+<h3>Идиот</h3>
+<button onclick="openModal('Идиот','Актёры: Иванов, Петров, Смирнова, Орлов, Кузнецов, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров, Смирнов.\nСюжет: История честного человека в обществе коррумпированных людей. Главный герой сталкивается с предательством и обманом. Его доброта ставит его в сложные ситуации. Сюжет исследует моральные и этические вопросы. Финал заставляет задуматься о природе человека.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 9 -->
+<div class="card">
+<img src="sisters.webp" alt="Три сестры">
+<div class="card-content">
+<h3>Три сестры</h3>
+<button onclick="openModal('Три сестры','Актёры: Орлов, Иванова, Кузнецов, Смирнова, Петров, Сидоров, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: Жизнь трёх сестёр и их мечты о Москве. Они переживают любовь, разочарования и личные кризисы. Семейные связи и дружба переплетаются с внешними событиями. Персонажи ищут смысл жизни и счастье. Конец открытый, философский.')">Подробнее</button>
+</div>
+</div>
+
+<!-- 10 -->
+<div class="card">
+<img src="zhenit.jpg" alt="Женитьба">
+<div class="card-content">
+<h3>Женитьба</h3>
+<button onclick="openModal('Женитьба','Актёры: Петров, Смирнова, Иванов, Сидоров, Орлов, Кузнецов, Павлова, Беляев, Николаев, Фролова, Миронов, Лебедева, Волков, Соколова, Климов, Воронова, Киселёв, Лазарев, Егорова, Захаров.\nСюжет: Комедия о любви и браке. Герои ищут свою пару, сталкиваясь с недоразумениями. Сюжет наполнен юмором и сатирой на общественные порядки. Ошибки персонажей вызывают комические ситуации. Финал радостный и забавный.')">Подробнее</button>
+</div>
+</div>
+
+</section>
+
+<!-- МОДАЛКА -->
+<div id="modal" class="modal">
+<div class="modal-content">
+<h2 id="modalTitle">Информация о спектакле</h2>
+<p id="modalText"></p>
+<button onclick="closeModal()">Закрыть</button>
+</div>
+</div>
+
+<footer>
+© 2026 Театр "Сцена". Все права защищены
+</footer>
+
+<script>
+function openModal(title,text){
+  document.getElementById("modalTitle").innerText=title;
+  document.getElementById("modalText").innerText=text;
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+</script>
+
+</body>
+</html>

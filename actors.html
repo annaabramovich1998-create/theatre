@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Актёры — Театр "Сцена"</title>
+
+<style>
+
+body{
+margin:0;
+font-family:"Segoe UI", Arial, sans-serif;
+background:#0f0f14;
+color:white;
+}
+
+/* НАВИГАЦИЯ */
+
+header{
+background:#14141b;
+padding:15px 40px;
+position:sticky;
+top:0;
+z-index:100;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+justify-content:space-evenly;
+align-items:center;
+margin:0;
+padding:0;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#ff4b6e;
+}
+
+/* ЗАГОЛОВОК */
+
+.page-title{
+text-align:center;
+padding:50px 20px 30px;
+font-size:36px;
+}
+
+/* СЕТКА АКТЁРОВ */
+
+.actor-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+padding:0 5%;
+}
+
+.actor-card{
+background:#1a1a24;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,0.4);
+transition:0.3s;
+text-align:center;
+}
+
+.actor-card:hover{
+transform:translateY(-6px);
+}
+
+.actor-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.actor-info{
+padding:15px;
+}
+
+.actor-info h3{
+margin-bottom:5px;
+}
+
+.actor-info p{
+font-size:14px;
+opacity:0.8;
+margin-bottom:3px;
+}
+
+/* ПОДВАЛ */
+
+footer{
+background:#14141b;
+text-align:center;
+padding:25px;
+margin-top:40px;
+opacity:0.8;
+}
+
+/* АДАПТИВ */
+
+@media(max-width:768px){
+.actor-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:480px){
+.actor-grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="afisha.html">Афиша</a></li>
+<li><a href="spectacles.html">Спектакли</a></li>
+<li><a href="actors.html">Актёры</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+</ul>
+</nav>
+</header>
+
+<h2 class="page-title">Наши актёры</h2>
+
+<section class="actor-grid">
+
+<div class="actor-card">
+<img src="act1.jpg" alt="Иван Иванов">
+<div class="actor-info">
+<h3>Иван Иванов</h3>
+<p>Возраст: 35</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act2.webp" alt="Алексей Петров">
+<div class="actor-info">
+<h3>Алексей Петров</h3>
+<p>Возраст: 38</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act3.webp" alt="Сергей Сидоров">
+<div class="actor-info">
+<h3>Сергей Сидоров</h3>
+<p>Возраст: 40</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act14.webp" alt="Анна Смирнова">
+<div class="actor-info">
+<h3>Анна Смирнова</h3>
+<p>Возраст: 32</p>
+<p>Страна: Швеция</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act4.jpg" alt="Дмитрий Орлов">
+<div class="actor-info">
+<h3>Дмитрий Орлов</h3>
+<p>Возраст: 37</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act5.jpg" alt="Андрей Кузнецов">
+<div class="actor-info">
+<h3>Андрей Кузнецов</h3>
+<p>Возраст: 36</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act15.jpg" alt="Мария Павлова">
+<div class="actor-info">
+<h3>Мария Павлова</h3>
+<p>Возраст: 31</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act6.jpg" alt="Николай Николаев">
+<div class="actor-info">
+<h3>Николай Николаев</h3>
+<p>Возраст: 39</p>
+<p>Страна: Россия</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act7.jpg" alt="Павел Беляев">
+<div class="actor-info">
+<h3>Павел Беляев</h3>
+<p>Возраст: 34</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act16.jpg" alt="Елена Фролова">
+<div class="actor-info">
+<h3>Елена Фролова</h3>
+<p>Возраст: 33</p>
+<p>Страна: Россия</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act8.webp" alt="Игорь Захаров">
+<div class="actor-info">
+<h3>Игорь Захаров</h3>
+<p>Возраст: 42</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act17.jpg" alt="Ольга Егорова">
+<div class="actor-info">
+<h3>Ольга Егорова</h3>
+<p>Возраст: 30</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act9.webp" alt="Виктор Миронов">
+<div class="actor-info">
+<h3>Виктор Миронов</h3>
+<p>Возраст: 41</p>
+<p>Страна: Германия</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act18.jpg" alt="Наталья Лебедева">
+<div class="actor-info">
+<h3>Наталья Лебедева</h3>
+<p>Возраст: 35</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act10.jpg" alt="Александр Волков">
+<div class="actor-info">
+<h3>Александр Волков</h3>
+<p>Возраст: 38</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act19.jpg" alt="Дарья Соколова">
+<div class="actor-info">
+<h3>Дарья Соколова</h3>
+<p>Возраст: 32</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act11.jpg" alt="Евгений Климов">
+<div class="actor-info">
+<h3>Евгений Климов</h3>
+<p>Возраст: 36</p>
+<p>Страна: Франция</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act20.jpg" alt="Ирина Воронова">
+<div class="actor-info">
+<h3>Ирина Воронова</h3>
+<p>Возраст: 33</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act12.jpg" alt="Максим Киселёв">
+<div class="actor-info">
+<h3>Максим Киселёв</h3>
+<p>Возраст: 39</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+<div class="actor-card">
+<img src="act13.webp" alt="Денис Лазарев">
+<div class="actor-info">
+<h3>Денис Лазарев</h3>
+<p>Возраст: 37</p>
+<p>Страна: Беларусь</p>
+</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 Театр "Сцена". Все права защищены
+</footer>
+
+</body>
+</html>
